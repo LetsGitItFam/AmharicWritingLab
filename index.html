@@ -6516,18 +6516,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <div id="awlCloudOverlay">
  <section id="awlCloudDialog" role="dialog" aria-modal="true" aria-labelledby="awlCloudTitle" tabindex="-1">
-  <div class="awl-cloud-head"><div><h2 id="awlCloudTitle">Welcome to Amharic Writing Lab</h2><p>Use the username and password assigned by your administrator. Contact them for password resets.</p></div><button id="awlCloudClose" type="button" aria-label="Close account panel">×</button></div>
+  <div class="awl-cloud-head"><div><h2 id="awlCloudTitle">Amharic Writing Lab</h2></div><button id="awlCloudClose" type="button" aria-label="Close account panel">×</button></div>
   <div class="awl-cloud-content">
    <p id="awlCloudNotice" role="status" aria-live="polite"></p>
    <div id="awlCloudUnconfigured" hidden><div class="awl-cloud-panel"><strong>Account setup is not connected yet.</strong><p class="awl-cloud-note">Sign-in is required to use the learning tools. The project owner must finish Supabase setup before lessons can be accessed.</p></div></div>
    <div id="awlCloudSignedOut" hidden>
     <form id="awlLoginForm" autocomplete="on">
-      <label for="awlLoginEmail">Username</label><input required id="awlLoginEmail" type="text" autocomplete="username" maxlength="80" placeholder="Enter your assigned username">
+      <label for="awlLoginEmail">Username</label><input required id="awlLoginEmail" type="text" autocomplete="username" maxlength="80" placeholder="Username">
       <label for="awlLoginPassword">Password</label><input required id="awlLoginPassword" type="password" autocomplete="current-password" minlength="8">
-      <div class="awl-cloud-actions"><button class="awl-cloud-button" id="awlLoginSubmit" type="submit">Sign in</button><button type="button" class="awl-cloud-button secondary" id="awlResetRequest" hidden>Reset password using email</button></div>
+      <div class="awl-cloud-actions"><button class="awl-cloud-button" id="awlLoginSubmit" type="submit">Sign in</button><button type="button" class="awl-cloud-button secondary" id="awlResetRequest" hidden>Reset password</button></div>
     </form>
-    <p class="awl-cloud-note">Usernames and passwords are assigned by the Amharic Writing Lab administrator. There is no email registration or self-service password reset. Contact the project owner for access or password help.</p>
-    <p class="awl-cloud-note">An account is required to access lessons, assessments, writing and dictionary tools. Learning activity and progress are automatically saved to this device and, for accounts authorized for cloud storage, to Supabase. Contact the project owner about account or data requests.</p>
+    
+    
    </div>
    <div id="awlCloudSignedIn" hidden>
      <div class="awl-cloud-panel"><strong id="awlCloudUserName">Signed in</strong><div id="awlCloudUserEmail" class="awl-cloud-note"></div><div id="awlCloudSyncState" class="awl-cloud-note" aria-live="polite">Checking saved progress…</div></div>
