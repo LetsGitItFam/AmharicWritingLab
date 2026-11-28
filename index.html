@@ -1806,6 +1806,17 @@ window.AWL_CLOUD_CONFIG = {
   publishableKey: "sb_publishable_MYTAorT1B38aV_WubLNFRw_AbIxH5gS"
 };
 </script>
+
+<style id="awl-simple-account-ui">
+/* Signed-in learner account surface: one visible action, Sign out. */
+#awlCloudSignedIn > :not(.awl-cloud-actions) {display:none!important;}
+#awlCloudSignedIn > .awl-cloud-actions > :not(#awlCloudSignOut) {display:none!important;}
+#awlCloudSignedIn > .awl-cloud-actions {justify-content:flex-start;margin-top:0;}
+#awlCloudSignedIn #awlCloudSignOut {background:#fff;color:#193656;border:1px solid #a1b3bf;}
+#awlCloudDialog:has(#awlCloudSignedIn:not([hidden])) #awlCloudNotice {display:none!important;}
+#awlCloudDialog:has(#awlCloudSignedIn:not([hidden])) .awl-cloud-head p {display:none!important;}
+#awlCloudDialog:has(#awlCloudSignedIn:not([hidden])) #awlCloudTitle {font-size:21px;}
+</style>
 </head>
 <body>
 <noscript>
@@ -6504,18 +6515,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <div id="awlCloudOverlay">
  <section id="awlCloudDialog" role="dialog" aria-modal="true" aria-labelledby="awlCloudTitle" tabindex="-1">
-  <div class="awl-cloud-head"><div><h2 id="awlCloudTitle">Welcome to Amharic Writing Lab</h2><p>Sign in with your assigned account to begin learning.</p></div><button id="awlCloudClose" type="button" aria-label="Close account panel">×</button></div>
+  <div class="awl-cloud-head"><div><h2 id="awlCloudTitle">Welcome to Amharic Writing Lab</h2><p>Sign in using the username and password assigned by your administrator.</p></div><button id="awlCloudClose" type="button" aria-label="Close account panel">×</button></div>
   <div class="awl-cloud-content">
    <p id="awlCloudNotice" role="status" aria-live="polite"></p>
    <div id="awlCloudUnconfigured" hidden><div class="awl-cloud-panel"><strong>Account setup is not connected yet.</strong><p class="awl-cloud-note">Sign-in is required to use the learning tools. The project owner must finish Supabase setup before lessons can be accessed.</p></div></div>
    <div id="awlCloudSignedOut" hidden>
     <form id="awlLoginForm" autocomplete="on">
-      <label for="awlLoginEmail">Email address</label><input required id="awlLoginEmail" type="email" autocomplete="username" maxlength="254" placeholder="Your assigned email address">
+      <label for="awlLoginEmail">Username</label><input required id="awlLoginEmail" type="text" autocomplete="username" maxlength="80" placeholder="Enter your assigned username">
       <label for="awlLoginPassword">Password</label><input required id="awlLoginPassword" type="password" autocomplete="current-password" minlength="8">
-      <div class="awl-cloud-actions"><button class="awl-cloud-button" id="awlLoginSubmit" type="submit">Sign in</button><button type="button" class="awl-cloud-button secondary" id="awlResetRequest">Forgot password?</button></div>
+      <div class="awl-cloud-actions"><button class="awl-cloud-button" id="awlLoginSubmit" type="submit">Sign in</button><button type="button" class="awl-cloud-button secondary" id="awlResetRequest">Reset password using email</button></div>
     </form>
-    <p class="awl-cloud-note">Accounts are created by the Amharic Writing Lab administrator in Supabase. Public registration is unavailable. If you need access, contact the project owner.</p>
-    <p class="awl-cloud-note">An account is required to access lessons, assessments, writing and dictionary tools.</p>
+    <p class="awl-cloud-note">Usernames and accounts are assigned by the Amharic Writing Lab administrator. Public registration is unavailable. If you need access, contact the project owner.</p>
+    <p class="awl-cloud-note">An account is required to access lessons, assessments, writing and dictionary tools. Learning activity and progress are automatically saved to this device and, for accounts authorized for cloud storage, to Supabase. Contact the project owner about account or data requests.</p>
    </div>
    <div id="awlCloudSignedIn" hidden>
      <div class="awl-cloud-panel"><strong id="awlCloudUserName">Signed in</strong><div id="awlCloudUserEmail" class="awl-cloud-note"></div><div id="awlCloudSyncState" class="awl-cloud-note" aria-live="polite">Checking saved progress…</div></div>
@@ -6621,8 +6632,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const chip=$('awlCloudChip');
     const button=$('awlAccountOpen');
     if(!configured) {chip.textContent='Account setup required';button.textContent='♙ Account';return;}
-    if(auth?.user?.id) {chip.textContent=accountReady()?'● Signed in':'Account needs setup';button.textContent='♙ My account';}
-    else {chip.textContent='Sign in required';button.textContent='♙ Sign in';}
+    if(auth?.user?.id) {chip.textContent='';chip.hidden=true;button.textContent='♙ Account';}
+    else {chip.hidden=false;chip.textContent='Sign in required';button.textContent='♙ Sign in';}
   }
   function showPanel() {
     $('awlCloudUnconfigured').hidden=configured;
@@ -6631,9 +6642,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     $('awlCloudRecovery').hidden=!recoveryMode;
     $('awlCloudRecovery').querySelector('h3').textContent = 'Change your password';
     $('awlCloudAdmin').hidden=!admin;
+    $('awlCloudTitle').textContent=auth?.user?.id ? 'My Account' : 'Welcome to Amharic Writing Lab';
     if(auth?.user?.id) {
       $('awlCloudUserName').textContent=profile?.display_name || auth.user.user_metadata?.display_name || 'Learner';
-      $('awlCloudUserEmail').textContent=auth.user.app_metadata?.awl_managed ? 'Username: '+(auth.user.app_metadata.awl_username||'assigned learner') : (auth.user.email||'');
+      $('awlCloudUserEmail').textContent='Signed in with an administrator-assigned account';
       $('awlManagedConsent').hidden=!!profile?.consent_scores || !!admin;
       $('awlManagedConsentCheck').checked=false;
       $('awlManagedAdult').checked=false;
@@ -6800,15 +6812,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   async function onLogin(e){e.preventDefault();if(busy)return;setBusy(true);setNotice('Signing in…');
     try{
       const identifier=$('awlLoginEmail').value.trim();
-      const r=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:identifier,password:$('awlLoginPassword').value}});
+      if(!identifier || identifier.length>80)throw new Error('Enter your assigned username (1–80 characters).');
+      // The Edge Function resolves username -> Supabase Auth user entirely on the server.
+      // Do not look up usernames in public database tables or embed secret keys here.
+      const r=await api('/functions/v1/username-login',{method:'POST',body:{username:identifier,password:$('awlLoginPassword').value}});
       $('awlLoginPassword').value='';
       await switchToUser({user:r.user,access_token:r.access_token,refresh_token:r.refresh_token,
         expires_at:Math.floor(Date.now()/1000)+(Number(r.expires_in)||3600)});
     }catch(err){setNotice('Sign-in failed: '+err.message,true);}finally{setBusy(false);}
   }
-  async function onForgot(){const email=$('awlLoginEmail').value.trim();if(!email){setNotice('Enter your email address first.',true);return;}
+  async function onForgot(){
+    // Supabase recovery emails require a real email even when sign-in uses a username.
+    const email=prompt('Enter the recovery email associated with your account. Contact the administrator if you do not have one.');
+    if(email===null)return;
+    const address=email.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)){setNotice('Enter a valid recovery email address, or contact the administrator.',true);return;}
     setBusy(true);try{
-      await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email}});
+      await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:address}});
       setNotice('If this address has an account, a password-reset email will arrive shortly.');
     }catch(e){setNotice('Could not request password reset: '+e.message,true);}finally{setBusy(false);}
   }
@@ -6929,6 +6949,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(paused){setSyncMessage('Cloud score sharing is paused');if(auth.user.app_metadata?.awl_managed && !profile.consent_scores){openPanel();setNotice('Your account is ready. Decide whether you want to save progress and share assessment scores.');}return;}
       await reconcileAndSync();
       if(!syncTimer)syncTimer=setInterval(()=>{if(accountReady()&&!paused)void reconcileAndSync();},12000);
+      window.addEventListener('awl-recognition-updated',()=>{if(accountReady()&&!paused)void reconcileAndSync();});
       window.addEventListener('focus',()=>{if(accountReady()&&!paused)void reconcileAndSync();});
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&accountReady()&&!paused)void reconcileAndSync();});
     }catch(e){lockApp();setSyncMessage('Cloud connection needs attention: '+e.message);setNotice('Could not verify your session. Please sign in again or retry after your connection recovers. '+e.message,true);showPanel();}
