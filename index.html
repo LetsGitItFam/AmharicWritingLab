@@ -6224,27 +6224,7 @@ function markSubhead(){
     if(heading==="How you'll learn")panel.hidden=true;
   }
 }
-function makePathPanel(){
-  if($('awlHomePath'))return;
-  const home=$('homeScreen');if(!home)return;
-  const section=create('section','panel awl-path-panel');section.id='awlHomePath';
-  const top=create('div','awl-path-head');
-  const title=create('div');title.append(create('h3','','Your learning pathways'),create('p','','Choose what to learn or continue with Your Next Activity.'));
-  top.append(title);section.append(top);
-  const grid=create('div','awl-path-grid');
-  const visualTrack=create('div','awl-path-track'),writingTrack=create('div','awl-path-track');
-  visualTrack.append(create('h4','','Visual Fidel'),create('p','awl-path-note','Seven shape-pattern modules · revisit any module'));
-  writingTrack.append(create('h4','','Guided writing'),create('p','awl-path-note','Five vocabulary lessons + two sentence lessons'));
-  const vSteps=create('div','awl-steps'),wSteps=create('div','awl-steps');vSteps.id='awlVisualTrack';wSteps.id='awlWritingTrack';
-  visualTrack.append(vSteps);writingTrack.append(wSteps);grid.append(visualTrack,writingTrack);section.append(grid);
-  const actions=create('div','awl-path-actions');
-  [['Browse practice','practice'],['Open dictionary','tools'],['Write freely','write']].forEach(([label,r])=>{
-    const b=create('button','',label);b.type='button';b.addEventListener('click',()=>route(r));actions.append(b);
-  });
-  section.append(actions);
-  home.append(section);
-  renderPaths();
-}
+
 function step(title,glyph,status,klass,onClick,detail){
   const b=create('button','awl-path-item'+(klass?' '+klass:''));b.type='button';
   b.append(create('span','awl-path-icon',glyph));b.lastElementChild.lang='am';
@@ -6485,7 +6465,7 @@ function attachAboutDialog(){
 }
 
 function bind(){
-  markSubhead();makePathPanel();bindVisual();insertHeatmap();addAssessmentReview();enhanceMixups();attachAboutDialog();
+  markSubhead();bindVisual();insertHeatmap();addAssessmentReview();enhanceMixups();attachAboutDialog();
   document.querySelectorAll('[data-learning-route]').forEach(b=>b.addEventListener('click',()=>{
     requestAnimationFrame(()=>{
       renderPaths();
