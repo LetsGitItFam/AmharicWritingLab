@@ -1721,6 +1721,21 @@ header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:14px;b
  #lessonRecognitionPrompt,#lessonPrompt,#assessmentPrompt,#rcPrompt,#learnQuestion,#sentencePrompt,#quizQuestion,#spellPrompt,#vtContent .vt-question{transition:none!important}
 }
 </style>
+<style id="awl-auth-first-gate">
+/* Fail closed until the current login is checked with Supabase. */
+html:not(.awl-auth-unlocked) body > header,
+html:not(.awl-auth-unlocked) #labPage,
+html:not(.awl-auth-unlocked) #presentationPage,
+html:not(.awl-auth-unlocked) #returnPresentation,
+html:not(.awl-auth-unlocked) body > footer {display:none!important}
+html:not(.awl-auth-unlocked) body {min-height:100dvh;background:radial-gradient(circle at 12% 12%,#e0ecdf,transparent 42%),radial-gradient(circle at 92% 88%,#f1e3c5,transparent 44%),#f9f7f0}
+html:not(.awl-auth-unlocked) #awlCloudOverlay {background:transparent;align-items:center;padding:20px}
+html:not(.awl-auth-unlocked) #awlCloudDialog {max-width:510px;max-height:95dvh;box-shadow:0 22px 65px rgba(25,47,59,.15)}
+html:not(.awl-auth-unlocked) .awl-cloud-head {background:linear-gradient(115deg,#205f50,#215474);border-top:5px solid #e1b747}
+html:not(.awl-auth-unlocked) #awlCloudClose {display:none!important}
+html:not(.awl-auth-unlocked) #awlCloudOverlay[hidden] {display:grid!important}
+@media(max-width:550px){html:not(.awl-auth-unlocked) #awlCloudOverlay{padding:12px;align-items:center}}
+</style>
 <style id="awl-cloud-styles">
 /* AWL cloud accounts: isolated add-on; does not alter original lesson styles. */
 .awl-account-launch{display:inline-flex;align-items:center;gap:7px;justify-content:center;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:9px 16px;font:700 14px/1.3 system-ui,sans-serif;cursor:pointer;min-height:44px}
@@ -6487,12 +6502,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
-<div id="awlCloudOverlay" hidden>
+<div id="awlCloudOverlay">
  <section id="awlCloudDialog" role="dialog" aria-modal="true" aria-labelledby="awlCloudTitle" tabindex="-1">
-  <div class="awl-cloud-head"><div><h2 id="awlCloudTitle">Your learning account</h2><p>Save progress and share assessment scores securely</p></div><button id="awlCloudClose" type="button" aria-label="Close account panel">×</button></div>
+  <div class="awl-cloud-head"><div><h2 id="awlCloudTitle">Welcome to Amharic Writing Lab</h2><p>Sign in or create an account to begin learning.</p></div><button id="awlCloudClose" type="button" aria-label="Close account panel">×</button></div>
   <div class="awl-cloud-content">
    <p id="awlCloudNotice" role="status" aria-live="polite"></p>
-   <div id="awlCloudUnconfigured" hidden><div class="awl-cloud-panel"><strong>Account setup is not connected yet.</strong><p class="awl-cloud-note">The project owner needs to configure Supabase before learners can register or submit scores. Guest lessons and local progress still work normally.</p></div></div>
+   <div id="awlCloudUnconfigured" hidden><div class="awl-cloud-panel"><strong>Account setup is not connected yet.</strong><p class="awl-cloud-note">Sign-in is required to use the learning tools. The project owner must finish Supabase setup before lessons can be accessed.</p></div></div>
    <div id="awlCloudSignedOut" hidden>
     <div class="awl-cloud-tabrow" role="tablist" aria-label="Account options"><button id="awlTabLogin" type="button" role="tab" aria-selected="true" aria-controls="awlLoginForm">Sign in</button><button id="awlTabRegister" type="button" role="tab" aria-selected="false" aria-controls="awlRegisterForm">Create account</button></div>
     <form id="awlLoginForm" autocomplete="on">
@@ -6504,19 +6519,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <label for="awlRegName">First name or nickname</label><input required id="awlRegName" type="text" maxlength="60" autocomplete="nickname" placeholder="Name shown with your scores">
       <label for="awlRegEmail">Email</label><input required id="awlRegEmail" type="email" maxlength="254" autocomplete="email">
       <label for="awlRegPassword">Password (8+ characters)</label><input required id="awlRegPassword" type="password" autocomplete="new-password" minlength="8">
-      <label class="awl-cloud-check" for="awlRegAdult"><input required type="checkbox" id="awlRegAdult"><span>I am at least 18 years old. Younger learners can use guest mode until an appropriate consent process is available.</span></label>
+      <label class="awl-cloud-check" for="awlRegAdult"><input required type="checkbox" id="awlRegAdult"><span>I am at least 18 years old. Accounts for younger learners are not available in this pilot.</span></label>
       <label class="awl-cloud-check" for="awlRegConsent"><input required type="checkbox" id="awlRegConsent"><span>I agree to save my learning progress online and share my assessment scores and lesson results with the Amharic Writing Lab project owner. The owner can see my chosen name and scores, but not my private writing drafts.</span></label>
       <details><summary>What data will be saved?</summary><p class="awl-cloud-note">Your account email and chosen name, assessment scores, question counts, attempt times, lesson results, and your private progress/drafts for cross-device use. The project owner can view scores, not your private drafts. You may stop sharing and delete cloud learning data through this panel. To delete your login account, contact the person who sent you this site.</p></details>
       <div class="awl-cloud-actions"><button class="awl-cloud-button" id="awlRegSubmit" type="submit">Create account</button></div>
     </form>
-    <p class="awl-cloud-note">You can also use lessons without signing in. Guest results remain on this device and are not sent to the project owner.</p>
+    <p class="awl-cloud-note">An account is required to access lessons, assessments, writing and dictionary tools.</p>
    </div>
    <div id="awlCloudSignedIn" hidden>
      <div class="awl-cloud-panel"><strong id="awlCloudUserName">Signed in</strong><div id="awlCloudUserEmail" class="awl-cloud-note"></div><div id="awlCloudSyncState" class="awl-cloud-note" aria-live="polite">Checking saved progress…</div></div>
      <div class="awl-cloud-actions"><button id="awlCloudSyncNow" type="button" class="awl-cloud-button">Sync now</button><button id="awlCloudRestore" type="button" class="awl-cloud-button secondary">Restore cloud progress</button><button id="awlCloudChangePassword" type="button" class="awl-cloud-button secondary">Change password</button><button id="awlCloudSignOut" type="button" class="awl-cloud-button secondary">Sign out</button></div>
      <div id="awlManagedConsent" class="awl-cloud-panel" hidden>
        <strong>Before collecting your scores</strong>
-       <p class="awl-cloud-note">Your teacher or project owner provided this account. Agree only if you want your learning progress stored online and assessment scores shared with the Amharic Writing Lab project owner. Guest learning is still available if you decline.</p>
+       <p class="awl-cloud-note">Your teacher or project owner provided this account. Agree only if you want your learning progress stored online and assessment scores shared with the Amharic Writing Lab project owner. Learning access still requires signing in if you decline sharing scores.</p>
        <label class="awl-cloud-check" for="awlManagedAdult"><input type="checkbox" id="awlManagedAdult"><span>I am at least 18 years old.</span></label>
        <label class="awl-cloud-check" for="awlManagedConsentCheck"><input type="checkbox" id="awlManagedConsentCheck"><span>I agree to store my progress online and share my assessment scores with the project owner (not my private writing drafts).</span></label>
        <button id="awlManagedConsentAccept" class="awl-cloud-button" type="button">Agree and enable cloud saving</button>
@@ -6587,7 +6602,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const owner = () => storageGet(OWNER_KEY) || 'guest';
   const deviceKey = user => LOCAL_PREFIX + user;
   const markerKey = user => SYNC_PREFIX + user;
-  const accountReady = () => configured && auth?.user?.id && owner() === auth.user.id;
+  const accountReady = () => configured && !!auth?.access_token && !!auth?.user?.id && owner() === auth.user.id;
+  const lockApp = () => { document.documentElement.classList.remove('awl-auth-unlocked'); $('awlCloudOverlay').hidden=false; };
+  const unlockApp = () => { if(!accountReady())return; document.documentElement.classList.add('awl-auth-unlocked'); $('awlCloudOverlay').hidden=true; };
   const hasOptedOut = () => !!(auth?.user?.id && storageGet(OPTOUT_PREFIX+auth.user.id)==='yes');
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const setNotice = (value, error = false) => { const x=$('awlCloudNotice');x.textContent=value || '';x.style.background=error?'#ffe7e0':'';x.style.borderColor=error?'#d58074':''; };
@@ -6635,9 +6652,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function updateHeader() {
     const chip=$('awlCloudChip');
     const button=$('awlAccountOpen');
-    if(!configured) {chip.textContent='Guest · device only';button.textContent='♙ Account';return;}
+    if(!configured) {chip.textContent='Account setup required';button.textContent='♙ Account';return;}
     if(auth?.user?.id) {chip.textContent=accountReady()?'● Signed in':'Account needs setup';button.textContent='♙ My account';}
-    else {chip.textContent='Guest · device only';button.textContent='♙ Sign in / Create account';}
+    else {chip.textContent='Sign in required';button.textContent='♙ Sign in / Create account';}
   }
   function showPanel() {
     $('awlCloudUnconfigured').hidden=configured;
@@ -6657,8 +6674,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     updateHeader();
   }
-  function openPanel(){previousFocus=document.activeElement;showPanel();$('awlCloudOverlay').hidden=false;$('awlCloudClose').focus();}
-  function closePanel(){newlyCreatedCredentials=null;$('awlManagedCopy').hidden=true;$('awlCloudOverlay').hidden=true;previousFocus?.focus?.();}
+  function openPanel(){previousFocus=document.activeElement;showPanel();$('awlCloudOverlay').hidden=false;($('awlCloudSignedOut').hidden ? $('awlCloudClose') : $('awlLoginEmail')).focus();}
+  function closePanel(){if(!document.documentElement.classList.contains('awl-auth-unlocked')){lockApp();return;}newlyCreatedCredentials=null;$('awlManagedCopy').hidden=true;$('awlCloudOverlay').hidden=true;previousFocus?.focus?.();}
   function selectTab(which) {
     const login=which==='login';
     $('awlLoginForm').hidden=!login;$('awlRegisterForm').hidden=login;
@@ -6737,7 +6754,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     auth=session;saveAuth();
     let remote;
     try{remote=await getCloud();await getProfile();}
-    catch(e){setNotice('Signed in, but could not load cloud progress: '+e.message+' Your current progress has not been switched or uploaded.',true);updateHeader();return;}
+    catch(e){lockApp();setNotice('Signed in, but could not load cloud progress: '+e.message+' Your current progress has not been switched or uploaded.',true);showPanel();return;}
     const prior=owner();
     const active=capture();
     if(prior!==session.user.id) backupUser(prior);
@@ -6748,9 +6765,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(cloudData){
       const which=selectSnapshot(cloudData,accountLocal,marker());
       if(which==='cloud'){chosen=cloudData;useCloud=true;}
-    } else if(!hasData(accountLocal) && prior==='guest' && hasData(active)) {
-      const importGuest=window.confirm('This device has guest learning progress. Import it into your new account and share assessment scores with the project owner? Press OK to import, or Cancel to start with an empty account.');
-      if(importGuest) chosen=active;
     }
     if(prior!==session.user.id) {
       writeActive(chosen);
@@ -6758,7 +6772,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     if(useCloud)setMarker(chosen,remote.updated_at);
     else storageRemove(markerKey(session.user.id));
-    setNotice('Signed in. Loading your account progress…');
+    lockApp();setNotice('Signed in. Loading your account progress…');
     window.location.reload();
   }
   async function reconcileAndSync(force=false){
@@ -6862,12 +6876,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       $('awlNewPassword').value='';recoveryMode=false;showPanel();setNotice('Password updated successfully.');
     }catch(err){setNotice('Password change failed: '+err.message,true);}finally{setBusy(false);}
   }
-  async function onLogout(){if(!auth)return;
+  async function onLogout(){if(!auth)return;lockApp();
     if(syncInProgress){setNotice('A sync is still in progress. Please try again shortly.');return;}
     if(accountReady()&&profile?.consent_scores){await reconcileAndSync().catch(()=>{});}
     const oldAuth=auth;
     if(owner()===oldAuth.user.id){
-      backupUser(owner());writeActive(savedUser('guest')||{});storageSet(OWNER_KEY,'guest');
+      backupUser(owner());writeActive({});storageSet(OWNER_KEY,'guest');
     }
     clearPrivateSession();
     try{await api('/auth/v1/logout',{method:'POST',token:oldAuth.access_token});}catch{}
@@ -7006,7 +7020,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     a.click();setTimeout(()=>URL.revokeObjectURL(objectURL),2000);
   }
   async function initSession(){
-    if(!configured){showPanel();setSyncMessage('Cloud accounts are not configured');return;}
+    if(!configured){lockApp();showPanel();setSyncMessage('Cloud accounts are not configured');return;}
     // Supabase email verification/recovery link contains an implicit auth session in the URL fragment.
     const hash=new URLSearchParams(window.location.hash.replace(/^#/,''));
     if(hash.has('access_token')&&hash.has('refresh_token')){
@@ -7022,11 +7036,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       }catch(e){setNotice('Email confirmation could not be completed: '+e.message,true);}
     }
     auth=safeParse(storageGet(AUTH_KEY),null);
-    if(!auth?.user?.id){auth=null;showPanel();return;}
+    if(!auth?.user?.id){auth=null;lockApp();showPanel();return;}
     try {
-      await ensureAuth();
+      const token=await ensureAuth();
+      const serverUser=await api('/auth/v1/user',{token});
+      if(!serverUser?.id || serverUser.id!==auth.user.id)throw new Error('Session could not be verified.');
+      auth.user=serverUser;saveAuth();
       await getProfile();
-      if(owner()!==auth.user.id){setSyncMessage('Signed in, but account progress is not selected. Sign out, then sign in again to choose your saved progress.');return;}
+      if(owner()!==auth.user.id){setSyncMessage('Finishing account setup…');await switchToUser(auth);return;}
+      unlockApp();
       paused=!profile.consent_scores||hasOptedOut();
       showPanel();
       if(paused){setSyncMessage('Cloud score sharing is paused');if(auth.user.app_metadata?.awl_managed && !profile.consent_scores){openPanel();setNotice('Your account is ready. Decide whether you want to save progress and share assessment scores.');}return;}
@@ -7034,7 +7052,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(!syncTimer)syncTimer=setInterval(()=>{if(accountReady()&&!paused)void reconcileAndSync();},12000);
       window.addEventListener('focus',()=>{if(accountReady()&&!paused)void reconcileAndSync();});
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&accountReady()&&!paused)void reconcileAndSync();});
-    }catch(e){setSyncMessage('Cloud connection needs attention: '+e.message);showPanel();}
+    }catch(e){lockApp();setSyncMessage('Cloud connection needs attention: '+e.message);setNotice('Could not verify your session. Please sign in again or retry after your connection recovers. '+e.message,true);showPanel();}
   }
   function attachHandlers(){
     $('awlAccountOpen').addEventListener('click',openPanel);
