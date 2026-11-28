@@ -1856,8 +1856,8 @@ window.AWL_CLOUD_CONFIG = {
         <section class="lp-hero" aria-label="Welcome and next activity">
           <div class="hero-copy">
             <span class="learning-eyebrow hero-eyebrow">Amharic digital writing fluency</span>
-            <h2>From familiar words to independent writing.</h2>
-            <p>Study Fidel shapes, remember written words, and build confidence composing Amharic. The learning activities focus on writing, not pronunciation.</p>
+            <h2>Learn to recognize, practice, and write Amharic.</h2>
+            <p>Start with a short recognition check, learn Fidel letter shapes, practice, then write your own sentences.</p>
           </div>
           <div class="hero-side">
             <p class="hero-card-label">Your next activity</p>
@@ -1866,27 +1866,16 @@ window.AWL_CLOUD_CONFIG = {
             <button type="button" id="homeNextButton">Start recognition check</button>
           </div>
         </section>
-        <div class="lp-summary" aria-label="Learning summary">
-          <div class="lp-stat"><strong id="homeLessons">0 / 7</strong><span>Lessons completed</span></div>
-          <div class="lp-stat"><strong id="homeAccuracy">—</strong><span>Independent spelling accuracy</span></div>
-          <div class="lp-stat"><strong id="homeWords">0</strong><span>Distinct practice words</span></div>
-          <div class="lp-stat"><strong id="homeReview">0</strong><span>Reviews due</span></div>
+        <!-- Data bindings retained for progress computations; homepage statistics and
+             curriculum/navigation duplicates are intentionally not rendered. -->
+        <div hidden aria-hidden="true" style="display:none!important">
+          <span id="homeLessons"></span>
+          <span id="homeAccuracy"></span>
+          <span id="homeWords"></span>
+          <span id="homeReview"></span>
+          <span id="homeProgressBar"></span>
+          <span id="homeProgressText"></span>
         </div>
-        <section class="panel">
-          <div class="lp-section-heading"><h3>How you'll learn</h3><span class="lp-badge">Guided → Independent</span></div>
-          <div class="lp-grid">
-            <div class="lp-step-card"><span class="lp-step-number">1</span><strong>See and construct Fidel</strong><p>Compare related shapes, identify changes, and draw characters from memory.</p></div>
-            <div class="lp-step-card"><span class="lp-step-number">2</span><strong>Recall word spellings</strong><p>Use illustrated examples during learning, then spell with less help.</p></div>
-            <div class="lp-step-card"><span class="lp-step-number">3</span><strong>Write independently</strong><p>Compose short Amharic sentences and check basic writing goals.</p></div>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="lp-section-heading"><h3>Your course progress</h3><button type="button" class="secondary" data-learning-route="practice">Browse lessons</button></div>
-          <div class="lp-progress-track" aria-hidden="true"><div id="homeProgressBar"></div></div>
-          <p id="homeProgressText" class="lp-muted">You haven't completed any lessons yet.</p>
-          <div class="row"><button type="button" data-learning-route="recognition">Start recognition baseline</button><button type="button" class="secondary" data-learning-route="progress">Word-writing assessment</button><button type="button" class="outline" data-learning-route="tools">Look up a word</button></div>
-          <p class="lp-mini-help">Progress is saved on this device. Older audio-assisted attempts remain labeled in history, but this version contains no playback controls.</p>
-        </section>
       </div>
       <div class="learning-route" data-route-screen="recognition" id="recognitionScreen">
         <section class="panel rc-section">
