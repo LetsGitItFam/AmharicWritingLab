@@ -6602,8 +6602,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const chip=$('awlCloudChip');
     const button=$('awlAccountOpen');
     if(!configured) {chip.textContent='Account setup required';button.textContent='♙ Account';return;}
-    if(auth?.user?.id) {chip.textContent='';chip.hidden=true;button.textContent='♙ Account';}
-    else {chip.hidden=false;chip.textContent='Sign in required';button.textContent='♙ Sign in';}
+    if(auth?.user?.id) {
+      const username=auth.username || auth.user?.user_metadata?.username || profile?.display_name || 'Learner';
+      chip.hidden=true;
+      button.textContent='♙ '+username;
+      button.title='Signed in as '+username;
+      button.setAttribute('aria-label','Account: '+username);
+    }
+    else {chip.hidden=false;chip.textContent='Sign in required';button.textContent='♙ Sign in';button.removeAttribute('title');button.setAttribute('aria-label','Sign in');}
   }
   function showPanel() {
     $('awlCloudUnconfigured').hidden=configured;
@@ -6614,7 +6620,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     $('awlCloudAdmin').hidden=!admin;
     $('awlCloudTitle').textContent=auth?.user?.id ? 'My Account' : 'Welcome to Amharic Writing Lab';
     if(auth?.user?.id) {
-      $('awlCloudUserName').textContent=profile?.display_name || auth.user.user_metadata?.display_name || 'Learner';
+      $('awlCloudUserName').textContent=auth.username || auth.user.user_metadata?.username || profile?.display_name || 'Learner';
       $('awlCloudUserEmail').textContent='Signed in with an administrator-assigned account';
       $('awlManagedConsent').hidden=!!profile?.consent_scores || !!admin;
       $('awlManagedConsentCheck').checked=false;
@@ -6654,6 +6660,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(!auth.refresh_token)throw new Error('Your login has expired. Please sign in again.');
     const fresh=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:auth.refresh_token}});
     auth={access_token:fresh.access_token,refresh_token:fresh.refresh_token,user:fresh.user||auth.user,
+      username:auth.username,
       expires_at:Math.floor(Date.now()/1000)+(Number(fresh.expires_in)||3600)};
     saveAuth();return auth.access_token;
   }
@@ -6787,7 +6794,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       // Do not look up usernames in public database tables or embed secret keys here.
       const r=await api('/functions/v1/username-login',{method:'POST',body:{username:identifier,password:$('awlLoginPassword').value}});
       $('awlLoginPassword').value='';
-      await switchToUser({user:r.user,access_token:r.access_token,refresh_token:r.refresh_token,
+      await switchToUser({user:r.user,username:identifier,access_token:r.access_token,refresh_token:r.refresh_token,
         expires_at:Math.floor(Date.now()/1000)+(Number(r.expires_in)||3600)});
     }catch(err){setNotice('Sign-in failed: '+err.message,true);}finally{setBusy(false);}
   }
